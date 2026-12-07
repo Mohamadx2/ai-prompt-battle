@@ -23,7 +23,7 @@ def call_openrouter(prompt: str, model: str = None) -> str:
         api_key=api_key,
         base_url="https://openrouter.ai/api/v1",
         default_headers={
-            "HTTP-Referer": "https://github.com/yourusername/prompt-battle-arena",
+            "HTTP-Referer": "https://github.com/Mohamadx2/ai-prompt-battle",
             "X-Title": "Prompt Battle Arena"
         }
     )
