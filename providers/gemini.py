@@ -3,7 +3,7 @@ import google.generativeai as genai
 from tenacity import retry, stop_after_attempt, wait_exponential
 
 @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=10))
-def call_gemini(prompt: str, model: str = "gemini-2.0-flash") -> str:
+def call_gemini(prompt: str, model: str = "Gemini 3.8 Flash") -> str:
     api_key = os.getenv("GOOGLE_API_KEY")
     if not api_key:
         return "❌ GOOGLE_API_KEY not set"
