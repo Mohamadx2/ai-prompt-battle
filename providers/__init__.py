@@ -4,6 +4,6 @@ from .openrouter import call_openrouter
 
 PROVIDERS = {
     "Gemini 3.8 Flash": call_gemini,
-    "Groq (Llama 3.3 70B)": call_groq,
+    "Groq ("canopylabs/orpheus-v1-english)": call_groq,
     "OpenRouter (Free)": call_openrouter,
 }
