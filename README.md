@@ -1,19 +1,18 @@
 # ⚔️ Prompt Battle Arena
 
 Compare free AI models side-by-side.  
-Send the same prompt to **Gemini**, **Groq**, and **OpenRouter free models**, then vote for the best answer.
+Send the same prompt to **Gemini 3.8 Flash** and **Groq (GPT-OSS 120B)**, then vote for the best answer.
 
 ## Features
-- Parallel calls to multiple free models
+- Parallel calls to free models
 - Side-by-side comparison
 - Voting system (👍 / 👎)
 - Battle history
 - Clean modern UI with Streamlit
 
-## Supported Free Models
-- Google Gemini 2.0 Flash
-- Groq (Llama 3.3 70B)
-- OpenRouter free models (`:free` suffix)
+## Models (automatic)
+- **Gemini 3.8 Flash** (Google free tier)
+- **Groq GPT-OSS 120B** (Groq free tier)
 
 ## Quick Start
 
@@ -42,7 +41,6 @@ streamlit run app.py
 ## Get Free API Keys
 - [Google AI Studio](https://aistudio.google.com/apikey)
 - [Groq Console](https://console.groq.com/keys)
-- [OpenRouter](https://openrouter.ai/keys)
 
 ## Deploy for free on Streamlit Cloud
 1. Go to [share.streamlit.io](https://share.streamlit.io)
@@ -51,7 +49,6 @@ streamlit run app.py
 ```toml
 GOOGLE_API_KEY = "your_key"
 GROQ_API_KEY = "your_key"
-OPENROUTER_API_KEY = "your_key"
 ```
 
 ## License

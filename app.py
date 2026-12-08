@@ -17,7 +17,7 @@ st.set_page_config(
 if "history" not in st.session_state:
     st.session_state.history = []
 if "votes" not in st.session_state:
-    st.session_state.votes = {}  # {battle_id: {model: score}}
+    st.session_state.votes = {}
 
 # ---------- Sidebar ----------
 with st.sidebar:
@@ -25,22 +25,18 @@ with st.sidebar:
     st.markdown("Compare free AI models side-by-side")
     
     st.divider()
-    st.subheader("Select Models")
-    
-    selected_models = []
-    for name in PROVIDERS.keys():
-        if st.checkbox(name, value=True, key=f"check_{name}"):
-            selected_models.append(name)
+    st.subheader("Models (always on)")
+    st.markdown("- **Gemini 3.8 Flash**")
+    st.markdown("- **Groq (GPT-OSS 120B)**")
     
     st.divider()
     st.caption("Get free API keys:")
     st.markdown("- [Google AI Studio](https://aistudio.google.com/apikey)")
     st.markdown("- [Groq Console](https://console.groq.com/keys)")
-    st.markdown("- [OpenRouter](https://openrouter.ai/keys)")
 
 # ---------- Main UI ----------
 st.title("⚔️ Prompt Battle Arena")
-st.markdown("Send the **same prompt** to multiple free AI models and vote for the best answer.")
+st.markdown("Send the **same prompt** to Gemini and Groq, then vote for the best answer.")
 
 prompt = st.text_area(
     "Enter your prompt:",
@@ -56,11 +52,10 @@ with col1:
 if run_button:
     if not prompt.strip():
         st.warning("Please enter a prompt.")
-    elif not selected_models:
-        st.warning("Please select at least one model.")
     else:
         with st.spinner("Models are fighting..."):
             results = {}
+            selected_models = list(PROVIDERS.keys())
             
             def call_model(name):
                 return name, PROVIDERS[name](prompt)
@@ -117,11 +112,11 @@ if st.session_state.history:
 if len(st.session_state.history) > 1:
     st.divider()
     with st.expander("📜 Battle History", expanded=False):
-        for battle in st.session_state.history[1:6]:  # show last 5 previous
+        for battle in st.session_state.history[1:6]:
             st.markdown(f"**{battle['timestamp'][:19]}**")
             st.caption(battle["prompt"][:120] + "...")
             st.markdown("---")
 
 # ---------- Footer ----------
 st.divider()
-st.caption("Built with free models only • Gemini + Groq + OpenRouter • Made for GitHub portfolios")
+st.caption("Built with free models only • Gemini 3.8 Flash + Groq GPT-OSS 120B • Made for GitHub portfolios")
